@@ -1,5 +1,6 @@
 plugins {
     alias(libs.plugins.android.application)
+    alias(libs.plugins.kotlin.android) // Tambahkan ini agar mendukung Kotlin di modul app
 }
 
 android {
@@ -16,27 +17,29 @@ android {
     }
 
     buildFeatures {
-        // Harus TRUE karena AppHelper menggunakan ViewBinding helpers
+        // Tetap true agar bisa menggunakan viewBinding helper dari core
         viewBinding = true
     }
 
     compileOptions {
-        // Disarankan menggunakan Java 21 agar sinkron dengan jvmToolchain
+        // Menggunakan Java 21 agar sinkron dengan JitPack dan modul core
         sourceCompatibility = JavaVersion.VERSION_21
         targetCompatibility = JavaVersion.VERSION_21
     }
 }
 
-// PERBAIKAN: Blok Kotlin dipindahkan ke luar blok android agar tidak error
 kotlin {
+    // Memastikan modul app juga menggunakan Java 21
     jvmToolchain(21)
 }
 
 dependencies {
-    // Menghubungkan ke library lokal kamu
+    // Saat pengembangan lokal, gunakan ini:
     implementation(project(":mutipugacore"))
 
-    // Library UI standar
+    // NANTI: Jika ingin ngetes hasil JitPack, ganti baris di atas dengan:
+    // implementation("com.github.smkmutipugaa:mutipugacore:v1.0.2")
+
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)
     implementation(libs.material)
