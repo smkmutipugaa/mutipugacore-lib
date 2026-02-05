@@ -1,5 +1,6 @@
 plugins {
     alias(libs.plugins.android.library)
+    alias(libs.plugins.kotlin.android) // Pastikan plugin Kotlin tetap ada
     id("maven-publish")
 }
 
@@ -17,18 +18,19 @@ android {
         viewBinding = true
     }
 
+    // Konfigurasi agar JitPack bisa membungkus library dengan benar
     publishing {
-        singleVariant("release") { withSourcesJar() }
+        singleVariant("release") {
+            withSourcesJar()
+        }
     }
 
-    // Gunakan Java 21 di sini agar sinkron
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_21
         targetCompatibility = JavaVersion.VERSION_21
     }
 }
 
-// PERBAIKAN: Taruh di luar blok android dan gunakan versi 21
 kotlin {
     jvmToolchain(21)
 }
@@ -45,14 +47,19 @@ dependencies {
     implementation(libs.material)
 }
 
+// Perbaikan pada bagian publishing
 afterEvaluate {
     publishing {
         publications {
             register<MavenPublication>("release") {
+                // Menghubungkan output build release ke publikasi maven
                 from(components["release"])
-                groupId = "com.github.smkmutipuga"
+
+                // Catatan: GroupId dan Version biasanya otomatis diatur oleh JitPack,
+                // tapi mendefinisikannya di sini sebagai fallback tetap aman.
+                groupId = "com.github.smkmutipugaa"
                 artifactId = "mutipugacore"
-                version = "1.0.0"
+                version = "1.0.1" // Naikkan versi karena v1.0.0 tadi gagal build
             }
         }
     }
